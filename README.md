@@ -9,5 +9,3 @@ This project explores neural fatigue and oxidative stress through computational 
 - `cytoscape/` — Cytoscape network project.
 - `figures/` — Model diagrams and generated visualizations.
 - `literature/` — Research papers and supporting reading.
-
-The presentation file is intentionally excluded from this repository.

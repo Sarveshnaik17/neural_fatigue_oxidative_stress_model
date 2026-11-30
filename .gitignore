@@ -1,0 +1,13 @@
+# Presentation files are kept local and excluded from Git
+*.pptx
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local environment and OS files
+.env
+.DS_Store
+Thumbs.db

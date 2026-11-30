@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This biomodel was generated in VCML Version Rel_Version_8.0.0_build_03-->
+<vcml xmlns="http://sourceforge.net/projects/vcell/vcml" Version="Rel_Version_8.0.0_build_03">
+  <BioModel Name="Neural_Fatigue_Stress_Model">
+    <Model Name="model">
+      <Compound Name="s0" />
+      <Compound Name="s1" />
+      <Compound Name="s2" />
+      <Feature Name="Cytoplasm" KeyValue="314617919" />
+      <LocalizedCompound Name="ROS" CompoundRef="s0" Structure="Cytoplasm" OverrideName="true" KeyValue="314617921" />
+      <LocalizedCompound Name="Antioxidants" CompoundRef="s1" Structure="Cytoplasm" OverrideName="true" KeyValue="314617922" />
+      <LocalizedCompound Name="StressSignal" CompoundRef="s2" Structure="Cytoplasm" OverrideName="true" KeyValue="314617923" />
+      <SimpleReaction Structure="Cytoplasm" Name="ROS_Production" Reversible="false" FluxOption="MolecularOnly" KeyValue="314617924">
+        <Product LocalizedCompoundRef="ROS" Stoichiometry="1" KeyValue="314617925" />
+        <Kinetics KineticsType="GeneralKinetics">
+          <Parameter Name="J" Role="reaction rate" Unit="uM.s-1">0.8</Parameter>
+        </Kinetics>
+      </SimpleReaction>
+      <SimpleReaction Structure="Cytoplasm" Name="Stress_Formation" Reversible="false" FluxOption="MolecularOnly" KeyValue="314617926">
+        <Reactant LocalizedCompoundRef="ROS" Stoichiometry="1" KeyValue="314617927" />
+        <Reactant LocalizedCompoundRef="Antioxidants" Stoichiometry="1" KeyValue="314617928" />
+        <Product LocalizedCompoundRef="StressSignal" Stoichiometry="1" KeyValue="314617929" />
+        <Kinetics KineticsType="GeneralKinetics">
+          <Parameter Name="J" Role="reaction rate" Unit="uM.s-1">(0.05 * ROS * Antioxidants)</Parameter>
+        </Kinetics>
+      </SimpleReaction>
+      <SimpleReaction Structure="Cytoplasm" Name="ROS_Decay" Reversible="false" FluxOption="MolecularOnly" KeyValue="314617930">
+        <Reactant LocalizedCompoundRef="ROS" Stoichiometry="1" KeyValue="314617931" />
+        <Kinetics KineticsType="GeneralKinetics">
+          <Parameter Name="J" Role="reaction rate" Unit="uM.s-1">(0.2 * ROS)</Parameter>
+        </Kinetics>
+      </SimpleReaction>
+      <Diagram Name="c0" Structure="Cytoplasm">
+        <SimpleReactionShape NodeReferenceModeAttrTag="full" SimpleReactionRef="Stress_Formation" LocationX="152" LocationY="144" />
+        <LocalizedCompoundShape NodeReferenceModeAttrTag="full" LocalizedCompoundRef="Antioxidants" LocationX="300" LocationY="92" />
+        <SimpleReactionShape NodeReferenceModeAttrTag="full" SimpleReactionRef="ROS_Decay" LocationX="248" LocationY="49" />
+        <LocalizedCompoundShape NodeReferenceModeAttrTag="full" LocalizedCompoundRef="ROS" LocationX="174" LocationY="95" />
+        <SimpleReactionShape NodeReferenceModeAttrTag="full" SimpleReactionRef="ROS_Production" LocationX="122" LocationY="47" />
+        <LocalizedCompoundShape NodeReferenceModeAttrTag="full" LocalizedCompoundRef="StressSignal" LocationX="223" LocationY="177" />
+      </Diagram>
+      <Version Name="model" KeyValue="314617914" BranchId="314615599" Archived="0" Date="29-May-2026 02:47:28" FromVersionable="false">
+        <Owner Name="Sarvesh Naik" Identifier="314573294" />
+        <GroupAccess Type="1" />
+      </Version>
+      <ModelUnitSystem VolumeSubstanceUnit="uM.um3" MembraneSubstanceUnit="molecules" LumpedReactionSubstanceUnit="molecules" VolumeUnit="um3" AreaUnit="um2" LengthUnit="um" TimeUnit="s" />
+    </Model>
+    <SimulationSpec Name="Application0" Stochastic="false" UseConcentration="true" SpringSaLaD="false" RuleBased="false" MassConservationModelReduction="false" InsufficientIterations="false" InsufficientMaxMolecules="false">
+      <NetworkConstraints RbmMaxIteration="1" RbmMaxMoleculesPerSpecies="10" RbmSpeciesLimit="800" RbmReactionsLimit="2500" />
+      <Annotation />
+      <Geometry Name="non-spatial739311790" Dimension="0">
+        <Extent X="10.0" Y="10.0" Z="10.0" />
+        <Origin X="0.0" Y="0.0" Z="0.0" />
+        <SubVolume Name="Compartment" Handle="0" Type="Compartmental" KeyValue="314618286" />
+        <Version Name="non-spatial739311790" KeyValue="314618282" BranchId="314618283" Archived="0" Date="29-May-2026 02:52:37" FromVersionable="false">
+          <Owner Name="Sarvesh Naik" Identifier="314573294" />
+          <GroupAccess Type="1" />
+        </Version>
+      </Geometry>
+      <GeometryContext>
+        <FeatureMapping Feature="Cytoplasm" GeometryClass="Compartment" SubVolume="Compartment" Size="50000.0">
+          <BoundariesTypes Xm="Flux" Xp="Flux" Ym="Flux" Yp="Flux" Zm="Flux" Zp="Flux" />
+        </FeatureMapping>
+      </GeometryContext>
+      <ReactionContext>
+        <LocalizedCompoundSpec LocalizedCompoundRef="ROS" ForceConstant="false" WellMixed="false" ForceContinuous="false">
+          <InitialConcentration>5.0</InitialConcentration>
+          <Diffusion>0.0</Diffusion>
+        </LocalizedCompoundSpec>
+        <LocalizedCompoundSpec LocalizedCompoundRef="Antioxidants" ForceConstant="false" WellMixed="false" ForceContinuous="false">
+          <InitialConcentration>10.0</InitialConcentration>
+          <Diffusion>0.0</Diffusion>
+        </LocalizedCompoundSpec>
+        <LocalizedCompoundSpec LocalizedCompoundRef="StressSignal" ForceConstant="false" WellMixed="false" ForceContinuous="false">
+          <InitialConcentration>2.0</InitialConcentration>
+          <Diffusion>0.0</Diffusion>
+        </LocalizedCompoundSpec>
+        <ReactionSpec ReactionStepRef="ROS_Production" ReactionMapping="included" />
+        <ReactionSpec ReactionStepRef="Stress_Formation" ReactionMapping="included" />
+        <ReactionSpec ReactionStepRef="ROS_Decay" ReactionMapping="included" />
+      </ReactionContext>
+      <MathDescription Name="Application0_generated">
+        <Constant Name="_F_">96485.3321</Constant>
+        <Constant Name="_F_nmol_">9.64853321E-5</Constant>
+        <Constant Name="_K_GHK_">1.0E-9</Constant>
+        <Constant Name="_N_pmol_">6.02214179E11</Constant>
+        <Constant Name="_PI_">3.141592653589793</Constant>
+        <Constant Name="_R_">8314.46261815</Constant>
+        <Constant Name="_T_">300.0</Constant>
+        <Constant Name="Antioxidants_init_uM">10.0</Constant>
+        <Constant Name="J_ROS_Production">0.8</Constant>
+        <Constant Name="K_millivolts_per_volt">1000.0</Constant>
+        <Constant Name="KMOLE">0.001660538783162726</Constant>
+        <Constant Name="ROS_init_uM">5.0</Constant>
+        <Constant Name="Size_Cytoplasm">50000.0</Constant>
+        <Constant Name="StressSignal_init_uM">2.0</Constant>
+        <VolumeVariable Name="Antioxidants" Domain="Compartment" />
+        <VolumeVariable Name="ROS" Domain="Compartment" />
+        <VolumeVariable Name="StressSignal" Domain="Compartment" />
+        <Function Name="J_ROS_Decay" Domain="Compartment">(0.2 * ROS)</Function>
+        <Function Name="J_Stress_Formation" Domain="Compartment">(0.05 * ROS * Antioxidants)</Function>
+        <CompartmentSubDomain Name="Compartment">
+          <BoundaryType Boundary="Xm" Type="Value" />
+          <BoundaryType Boundary="Xp" Type="Value" />
+          <BoundaryType Boundary="Ym" Type="Value" />
+          <BoundaryType Boundary="Yp" Type="Value" />
+          <BoundaryType Boundary="Zm" Type="Value" />
+          <BoundaryType Boundary="Zp" Type="Value" />
+          <OdeEquation Name="ROS" SolutionType="Unknown">
+            <Rate>(J_ROS_Production - J_Stress_Formation - J_ROS_Decay)</Rate>
+            <Initial>ROS_init_uM</Initial>
+          </OdeEquation>
+          <OdeEquation Name="Antioxidants" SolutionType="Unknown">
+            <Rate>- J_Stress_Formation</Rate>
+            <Initial>Antioxidants_init_uM</Initial>
+          </OdeEquation>
+          <OdeEquation Name="StressSignal" SolutionType="Unknown">
+            <Rate>J_Stress_Formation</Rate>
+            <Initial>StressSignal_init_uM</Initial>
+          </OdeEquation>
+        </CompartmentSubDomain>
+        <Version Name="Application0_generated" KeyValue="314618287" BranchId="314618288" Archived="0" Date="29-May-2026 02:52:37" FromVersionable="false">
+          <Owner Name="Sarvesh Naik" Identifier="314573294" />
+          <GroupAccess Type="1" />
+        </Version>
+      </MathDescription>
+      <Simulation Name="Simulation0">
+        <SolverTaskDescription TaskType="Unsteady" UseSymbolicJacobian="false" Solver="Combined Stiff Solver (IDA/CVODE)">
+          <TimeBound StartTime="0.0" EndTime="50.0" />
+          <TimeStep DefaultTime="0.1" MinTime="1.0E-8" MaxTime="1.0" />
+          <ErrorTolerance Absolut="1.0E-9" Relative="1.0E-9" />
+          <OutputOptions KeepEvery="100" KeepAtMost="1000" />
+          <NumberProcessors>1</NumberProcessors>
+        </SolverTaskDescription>
+        <MathOverrides />
+        <Version Name="Simulation0" KeyValue="314618300" BranchId="314618301" Archived="0" Date="29-May-2026 02:52:38" FromVersionable="false">
+          <Owner Name="Sarvesh Naik" Identifier="314573294" />
+          <GroupAccess Type="1" />
+        </Version>
+      </Simulation>
+      <Version Name="Application0" KeyValue="314618290" BranchId="314618291" Archived="0" Date="29-May-2026 02:52:38" FromVersionable="false">
+        <Owner Name="Sarvesh Naik" Identifier="314573294" />
+        <GroupAccess Type="1" />
+      </Version>
+      <MicroscopeMeasurement Name="fluor">
+        <ConvolutionKernel Type="ProjectionZKernel" />
+      </MicroscopeMeasurement>
+    </SimulationSpec>
+    <Version Name="Neural_Fatigue_Stress_Model" KeyValue="314618303" BranchId="314615605" Archived="0" Date="29-May-2026 02:52:38" FromVersionable="false">
+      <Owner Name="Sarvesh Naik" Identifier="314573294" />
+      <GroupAccess Type="1" />
+    </Version>
+    <pathwayModel>
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:bp="http://www.biopax.org/release/biopax-level3.owl#" version="3.0" />
+    </pathwayModel>
+    <relationshipModel>
+      <RMNS version="3.0" />
+    </relationshipModel>
+    <vcmetadata>
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" />
+      <nonrdfAnnotationList />
+      <uriBindingList />
+    </vcmetadata>
+  </BioModel>
+</vcml>
